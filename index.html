@@ -1358,9 +1358,12 @@ PJ.push(
  {n:'Oficial Luna',unif:1,eye:0x4b6b9a,hair:'cola',w:1,t:1,$:1200,c:0x182b49,p:0xe2b090,h:0x211713,m:3,hp:110,hab:'esc',esc:45,cada:35,d:'Escudo policial',x:'Policía táctica. Activa un escudo protector de 45 puntos durante el combate.'},
  {n:'Oficial Valeria',unif:2,eye:0x536f8b,hair:'cola',w:1,t:1,$:1400,c:0x24364b,p:0xd9a27e,h:0x39251b,m:3,hp:110,hab:'radar',dura:8,cada:35,d:'Apoyo táctico',x:'Policía de apoyo. Activa un radar que marca rivales cercanos durante 8 segundos.'}
 );
-PJ.splice(0,PJ.length,PJ.find(p=>p.n==='María'));if(!opt.v14){opt.antes={nvp:opt.nvp,own:opt.own,pj:opt.pj,ropa:{...opt.ropa}};opt.v14=1;opt.ropa={...opt.ropa,traje:0,cabeza:0,extra:0,piernas:0,manos:0};opt.mat=[0,1,2]}opt.own=[0];opt.pj=0;opt.nvp={};
-// Los cinco personajes principales quedan disponibles para pruebas locales.
-for(const n of ['María','Axel','Maximilian','Valeria','Dante']){const i=PJ.findIndex(p=>p.n===n);if(i>=0&&!opt.own.includes(i))opt.own.push(i)}
+// Selección de prueba: María y los cinco personajes nuevos quedan visibles y desbloqueados.
+const _nombresPrueba=['María','Axel','Maximilian','Valeria','Dante'];
+const _personajesPrueba=_nombresPrueba.map(n=>PJ.find(p=>p.n===n)).filter(Boolean);
+PJ.splice(0,PJ.length,..._personajesPrueba);
+if(!opt.v14){opt.antes={nvp:opt.nvp,own:opt.own,pj:opt.pj,ropa:{...opt.ropa}};opt.v14=1;opt.ropa={...opt.ropa,traje:0,cabeza:0,extra:0,piernas:0,manos:0};opt.mat=[0,1,2]}
+opt.own= _personajesPrueba.map((_,i)=>i);opt.pj=0;opt.nvp={};
 // compañeros de equipo: soldados con uniforme, sin nombre de personaje
 const SOLD=[['Alfa',0xb87a52,0x1d1512,.35],['Bravo',0xe0ab86,0x3a2618,0],['Delta',0x8a5638,0x120d0c,.6],['Eco',0xd39a74,0x241a14,.15],['Foxtrot',0xc98f6a,0x1a1412,.8]].map(([n,p,h,beard],i)=>({n,p,h,beard,eye:0x3a2413,hair:'corto',w:0,t:0,$:0,c:[0x4b5a38,0x3f4d5c,0x6a5a3e,0x4a4f48,0x5a4a3a][i],d:'Soldado',x:''})),UNIS={traje:0,cabeza:3,espalda:5,extra:2,manos:2,piernas:2};
 for(const p of PJ)p.x=p.x.replace(/(vida tiene: |[Tt]iene )(\d+)(?=\.| de vida)/,(m,a,b)=>a+vidaB(p));
